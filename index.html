@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="az"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#7fd8ff"><link rel="manifest" href="manifest.json">
+<title>Ad günü 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+:root{--ink:#1d2a44;--sun:#ffd23f;--pink:#ff5d8f;--sky:#7fd8ff;--grass:#7bdc65}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Baloo 2','Chalkboard SE','Comic Sans MS',system-ui,sans-serif;font-weight:600;color:var(--ink);min-height:100dvh;background:radial-gradient(circle at 85% 8%,#fff6a8 0 9%,transparent 10%),linear-gradient(var(--sky) 0 68%,var(--grass) 68%);touch-action:manipulation;overflow-x:hidden}
+.scr{display:none;min-height:100dvh;padding:14px 14px 26px;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.scr.on{display:flex}
+h1{font-size:30px;line-height:1.05;font-weight:800;color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 4px 0 var(--ink)}
+.btn{border:3px solid var(--ink);border-radius:20px;background:var(--sun);font:inherit;font-weight:800;font-size:18px;color:var(--ink);padding:8px 16px;box-shadow:0 5px 0 var(--ink)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn:disabled{opacity:.45}
+.back{align-self:flex-start;background:#fff;padding:4px 12px;font-size:16px}
+.big{min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.big span{font-size:38px}
+.pink{background:var(--pink);color:#fff}.sky{background:#a5e3ff}.grn{background:#a8f08f}
+.bubble{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:8px 14px;font-size:19px;position:relative;max-width:340px}
+.bubble:after{content:"";position:absolute;bottom:-14px;left:46%;border:9px solid transparent;border-top:14px solid var(--ink);border-bottom:0}
+.sticker{width:min(64vw,250px);aspect-ratio:1;border-radius:50%;object-fit:cover;background:#fff;border:8px solid #fff;outline:4px solid var(--ink);box-shadow:0 9px 0 rgba(29,42,68,.25);display:grid;place-items:center;font-size:90px;animation:bob 2.2s ease-in-out infinite;transform-origin:50% 90%}
+.sticker.sm{width:84px;border-width:5px;outline-width:3px;font-size:40px;box-shadow:none;animation-duration:3s}
+@keyframes bob{50%{transform:translateY(-9px) rotate(3deg)}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:400px}
+.count{font-size:22px;background:var(--pink);color:#fff;border:3px solid var(--ink);border-radius:20px;padding:6px 16px;box-shadow:0 5px 0 var(--ink)}
+.count b{font-size:46px;vertical-align:-6px;margin:0 4px}
+.pad{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.pad .btn{font-size:22px;padding:6px 14px}
+canvas{border:4px solid var(--ink);border-radius:14px;background:#fff;touch-action:none}
+.xg{display:grid;grid-template-columns:repeat(3,84px);gap:8px}.xc{height:84px;font-size:38px;background:#fff;padding:0}
+table{border-collapse:separate;border-spacing:0;background:#fff;border:3px solid var(--ink);border-radius:14px;overflow:hidden;font-size:16px}
+td,th{padding:5px 9px;border-bottom:2px dashed #b9c6e0}
+.cf{position:fixed;top:-50px;font-style:normal;z-index:9;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(360deg)}}
+.fl{animation:fk .35s infinite alternate}@keyframes fk{to{transform:scale(1.15,.9)}}
+#ck svg{width:min(88vw,330px)}
+@media(prefers-reduced-motion:reduce){.sticker,.fl{animation:none}}
+
+.bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}.bg i{position:absolute;font-style:normal;font-size:54px;opacity:.85;animation:dr 40s linear infinite}.bg i:nth-child(1){top:6%}.bg i:nth-child(2){top:22%;font-size:38px;animation-duration:55s;animation-delay:-20s}.bg i:nth-child(3){top:40%;animation-duration:70s;animation-delay:-45s}
+@keyframes dr{from{transform:translateX(-90px)}to{transform:translateX(110vw)}}
+.scr{position:relative;z-index:1}
+.st{position:relative;isolation:isolate;display:grid;place-items:center}
+.st:not(.sm):before{content:"";position:absolute;width:128%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#fff9 0 9deg,transparent 9deg 18deg);animation:sp 24s linear infinite;z-index:-1;-webkit-mask:radial-gradient(circle,#000 55%,transparent 71%);mask:radial-gradient(circle,#000 55%,transparent 71%)}
+@keyframes sp{to{transform:rotate(360deg)}}
+.fact{background:#fff7c2;font-size:16px;margin-top:6px}.fact:after{display:none}
+.xg{display:grid;grid-template-columns:repeat(3,92px);gap:8px}.mg{display:grid;grid-template-columns:repeat(4,74px);gap:8px}
+.xc,.mc{font:inherit;font-size:40px;border:3px solid var(--ink);border-radius:18px;background:#fff;box-shadow:0 4px 0 var(--ink);height:92px;padding:0}.mc{height:74px;font-size:32px}.mc.ok{background:#b8f2a0}.xc:active,.mc:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.big{transition:transform .1s}
+@media(prefers-reduced-motion:reduce){.bg i,.st:before{animation:none}}
+</style></head><body><div class="bg"><i>☁️</i><i>☁️</i><i>☁️</i></div>
+
+<section id="intro" class="scr on"><div class="bubble">🎬 1-ci seriya</div><div class="st"></div><h1 id="tt"></h1><button class="btn pink" onclick="go('home')">▶ Başla</button></section>
+
+<section id="home" class="scr"><div class="bubble" id="say"></div><div class="st" onclick="pi++;setSt();say()"></div>
+<div class="count" id="cd"></div><div class="bubble fact" id="fact"></div>
+<div class="grid"><button class="btn big pink" onclick="go('cake')"><span>🎂</span>Tort</button><button class="btn big sky" onclick="go('games')"><span>🎮</span>Oyunlar</button><button class="btn big grn" style="grid-column:1/3" onclick="go('diary')"><span>📒</span>Məktəb gündəliyi</button></div></section>
+
+<section id="cake" class="scr"><button class="btn back" onclick="go('home')">⬅ Geri</button><h1>Şamları üfür!</h1><div id="ck"></div><div class="bubble" id="cm">Mikrofona üfür 💨</div><button class="btn pink" onclick="blow()">💨 Üfür</button><div class="st sm"></div></section>
+
+<section id="games" class="scr"><button class="btn back" onclick="go('home')">⬅ Geri</button><h1>Oyunlar</h1>
+<div id="gm" class="grid"><button class="btn big grn" onclick="play('snake')"><span>🐍</span>İlan</button><button class="btn big pink" onclick="play('tet')"><span>🧱</span>Tetris</button><button class="btn big sky" onclick="play('xo')"><span>❌⭕</span>XO</button><button class="btn big pink" onclick="play('bal')"><span>🎈</span>Şar partlat</button><button class="btn big grn" onclick="play('mem')"><span>🧠</span>Yaddaş</button><button class="btn big sky" onclick="play('ctch')"><span>🧺</span>Hədiyyə tut</button></div>
+<div id="gz" hidden style="display:flex;flex-direction:column;align-items:center;gap:12px"><div class="bubble" id="gt"></div><canvas id="cv"></canvas><div class="xg" id="ox" hidden></div><div class="mg" id="mm" hidden></div><button class="btn" onclick="initGames()">⬅ Oyunlar</button></div></section>
+
+<section id="diary" class="scr"><button class="btn back" onclick="go('home')">⬅ Geri</button><h1>Məktəb gündəliyi</h1><div id="dq" style="width:100%;max-width:400px;display:flex;flex-direction:column;gap:12px;align-items:center"></div><div id="dt"></div></section>
+
+<script src="config.js"></script>
+<script src="games.js" defer></script>
+<script>
+const $=s=>document.querySelector(s),R=n=>Math.floor(Math.random()*n);
+let PH=[],pi=0,timers=[],cleanup=()=>{},lit=0;
+const T=(f,ms)=>{timers.push(setInterval(f,ms))};
+const stop=()=>{cleanup();cleanup=()=>{};timers.forEach(clearInterval);timers=[]};
+function go(id){stop();document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id==id));({home:initHome,cake:initCake,games:initGames,diary:initDiary}[id]||(()=>{}))();scrollTo(0,0)}
+function setSt(){document.querySelectorAll('.st').forEach(e=>{const c=e.classList.contains('sm')?' sm':'';e.innerHTML=PH.length?`<img class="sticker${c}" src="${PH[pi%PH.length]}" alt="">`:`<div class="sticker${c}">🧒</div>`})}
+function days(){const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());let d=new Date(t.getFullYear(),CFG.month-1,CFG.day);if(d<t)d.setFullYear(d.getFullYear()+1);return{n:Math.round((d-t)/864e5),age:Math.min(12,Math.max(1,d.getFullYear()-CFG.birthYear))}}
+function say(){const{n,age}=days(),L=[`Salam! Mən ${CFG.name}! 👋`,n?`Ad günümə ${n} gün qalıb! 🎂`:'Bu gün mənim ad günümdür! 🎉',`Tezliklə ${age} yaşım olacaq!`,'Gəl oynayaq! 🎮','Bu gün gündəlikdə 5 alacağam! ⭐'];$('#say').textContent=L[R(L.length)]}
+const FACTS=['Arılar bir gündə minlərlə çiçəyə qonur 🐝','Ahtapotun 3 ürəyi var 🐙','Hər qar dənəciyi bir-birindən fərqlidir ❄️','Kenquru geriyə tullana bilmir 🦘','Delfinlər yatanda beyinlərinin yarısı oyaq qalır 🐬','Göy qurşağında 7 rəng var 🌈','Pinqvinlər uça bilmir, amma əla üzür 🐧','Filin burnu həm əl, həm də borudur 🐘'];
+function initHome(){$('#fact').textContent='🌟 Günün faktı: '+FACTS[Math.floor(Date.now()/864e5)%FACTS.length];const{n}=days();$('#cd').innerHTML=n?`${CFG.gen} ad gününə <b>${n}</b> gün qaldı!`:`🎉 Bu gün ${CFG.gen} ad günüdür! 🎉`;say()}
+function conf(){for(let i=0;i<40;i++){const e=document.createElement('i');e.className='cf';e.textContent=['🎉','🎈','⭐','🎊','💖'][R(5)];e.style.cssText=`left:${R(100)}vw;animation-duration:${2+R(3)}s;animation-delay:${Math.random()}s;font-size:${20+R(20)}px`;document.body.append(e);setTimeout(()=>e.remove(),6500)}}
+
+/* TORT */
+function initCake(){const{age}=days();lit=age;let c='';for(let i=0;i<age;i++){const x=88+(i+.5)*(124/age);c+=`<rect x="${x-3}" y="62" width="6" height="30" rx="2" fill="${['#4dabf7','#ff5d8f','#ffd23f'][i%3]}" stroke="#1d2a44" stroke-width="2"/><ellipse class="fl" cx="${x}" cy="54" rx="5" ry="9" fill="#ff922b" stroke="#1d2a44" stroke-width="2"/>`}
+$('#ck').innerHTML=`<svg viewBox="0 0 300 240"><ellipse cx="150" cy="224" rx="140" ry="12" fill="#fff" stroke="#1d2a44" stroke-width="3"/><rect x="30" y="150" width="240" height="72" rx="14" fill="#ff5d8f" stroke="#1d2a44" stroke-width="3"/><rect x="58" y="98" width="184" height="58" rx="12" fill="#ffd23f" stroke="#1d2a44" stroke-width="3"/><rect x="58" y="90" width="184" height="16" rx="8" fill="#fff" stroke="#1d2a44" stroke-width="3"/>${c}<text x="150" y="196" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" stroke="#1d2a44" stroke-width="1.5" font-family="Baloo 2,sans-serif">${CFG.name.toLocaleUpperCase('az')}</text></svg>`;
+$('#cm').textContent='Mikrofona üfür 💨';setSt();
+navigator.mediaDevices?.getUserMedia({audio:true}).then(s=>{const a=new AudioContext(),n=a.createAnalyser();n.fftSize=512;a.createMediaStreamSource(s).connect(n);const d=new Uint8Array(512);let h=0;const t=setInterval(()=>{n.getByteTimeDomainData(d);let m=0;for(const v of d)m=Math.max(m,Math.abs(v-128));h=m>55?h+1:Math.max(0,h-1);if(h>5)blow()},60);cleanup=()=>{clearInterval(t);s.getTracks().forEach(k=>k.stop());a.close()}}).catch(()=>{$('#cm').textContent='Mikrofon yoxdur, düyməyə bas 👇'})}
+function blow(){if(!lit)return;lit=0;document.querySelectorAll('.fl').forEach(e=>e.style.display='none');conf();const{age}=days();$('#cm').innerHTML=`🎉 ${CFG.name}, ad günün mübarək!<br>${age} yaşın tamam oldu. Arzuların çin olsun! 🦸`;cleanup();cleanup=()=>{}}
+
+/* GÜNDƏLİK */
+const SUB=[['Riyaziyyat','➕'],['İngilis dili','🔤'],['Azərbaycan dili','📖'],['Həyat bilgisi','🌳']];
+const BK=[0,[["'Cat' nə deməkdir?","Pişik","İt","Quş"],["'Dog' nə deməkdir?","İt","Pişik","Balıq"],["'Red' hansı rəngdir?","Qırmızı","Mavi","Yaşıl"],["'Apple' nə deməkdir?","Alma","Armud","Banan"],["One, two, ... ?","three","five","four"],["'Blue' hansı rəngdir?","Mavi","Sarı","Qara"],["'Book' nə deməkdir?","Kitab","Qələm","Çanta"],["'Sun' nə deməkdir?","Günəş","Ay","Ulduz"],["Salam necə deyilir?","Hello","Bye","Thanks"],["'Thank you' nə deməkdir?","Sağ ol","Salam","Bağışla"],["'Water' nə deməkdir?","Su","Süd","Çay"],["'Yellow' hansı rəngdir?","Sarı","Qırmızı","Yaşıl"]],
+[["'Alma' sözü hansı hərflə başlayır?","A","M","L"],["Hansı hərf saitdir?","O","K","T"],["'Ana' sözündə neçə hərf var?","3","2","4"],["Hansı söz heyvandır?","Aslan","Masa","Kitab"],["'Gün' sözünün əksi?","Gecə","Səhər","Axşam"],["'Böyük' sözünün əksi?","Kiçik","Uca","Uzun"],["Həftədə neçə gün var?","7","5","6"],["Hansı söz meyvədir?","Armud","Stul","Dəftər"],["'Kitab' sözündə neçə hecə var?","2","1","3"],["'Gecə' sözünün əksi?","Gündüz","Axşam","Qaranlıq"]],
+[["İlin neçə fəsli var?","4","3","5"],["Qar hansı fəsildə yağır?","Qış","Yay","Yaz"],["Hansı su heyvanıdır?","Balıq","Quş","Pişik"],["Gözlə nə edirik?","Görürük","Eşidirik","Dadırıq"],["Dişlərimizi gündə neçə dəfə fırçalayırıq?","2","0","5"],["Hansı bitkidir?","Gül","Daş","Stul"],["Svetoforun yaşıl işığında nə edirik?","Keçirik","Dayanırıq","Qaçırıq"],["Günəş nə vaxt çıxır?","Səhər","Gecə","Axşam"],["Qulaqla nə edirik?","Eşidirik","Görürük","Dadırıq"],["Hansı meyvədir?","Alma","Çörək","Kartof"]]];
+BK[1].push(["'Mom' nə deməkdir?",'Ana','Ata','Nənə'],["'Green' hansı rəngdir?",'Yaşıl','Qara','Çəhrayı'],["'Fish' nə deməkdir?",'Balıq','Quş','Siçan'],["'Two' neçədir?",'2','1','3']);BK[2].push(['Hansı söz bitkidir?','Ağac','Qələm','Çanta'],["'Şirin' sözünün əksi?",'Acı','Ağ','Yumşaq'],['Hansı hərf samitdir?','M','A','E'],["'Ağ' sözünün əksi?",'Qara','Sarı','Qırmızı']);BK[3].push(['Quşlar nə ilə uçur?','Qanadla','Quyruqla','Dimdiklə'],['Yağışdan sonra göydə nə görünür?','Göy qurşağı','Qar','Duman'],['Hansı fəsildə meyvələr yetişir?','Payız','Qış','Yaz'],['Bitkilər nəyə ehtiyac duyur?','Su','Şokolad','Oyuncaq']);
+const dk=(d=new Date())=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),ld=()=>{try{return JSON.parse(localStorage.fzDiary||'{}')}catch(e){return{}}},sv=o=>{try{localStorage.fzDiary=JSON.stringify(o)}catch(e){}};
+function mk(i){const dn=Math.floor(new Date().setHours(0,0,0,0)/864e5);if(i){const b=BK[i];return b[(dn+i*3)%b.length]}let s=dn*9301+49297;const r=n=>1+Math.floor((s=(s*9301+49297)%233280)/233280*n),a=r(12),b=r(8),t=r(3)-1;let q,c;if(t==0){q=`${a} + ${b} = ?`;c=a+b}else if(t==1){q=`${a+b} − ${b} = ?`;c=a}else{const m=r(5),k=r(3)+1;q=`${m} × ${k} = ?`;c=m*k}return[q,String(c),String(c+1),String(c+2),String(c+3)].slice(0,4)}
+function initDiary(){const db=ld(),td=db[dk()]||{};$('#dq').innerHTML='<div class="bubble">Bu gün hansı fənni həll edirik? 📚</div><div class="grid">'+SUB.map((s,i)=>`<button class="btn big ${['pink','sky','grn','pink'][i]}" ${td[s[0]]?'disabled':''} onclick="ask(${i})"><span>${s[1]}</span>${s[0]}<br>${td[s[0]]?'✅ 5':'❓ Sual'}</button>`).join('')+'</div>';
+let t='<table><tr><th></th>'+SUB.map(s=>`<th>${s[1]}</th>`).join('')+'</tr>',n=0;for(const k in db)for(const j in db[k])n++;for(let k=0;k<5;k++){const d=new Date(Date.now()-k*864e5),e=db[dk(d)]||{};t+=`<tr><td>${d.getDate()}.${d.getMonth()+1}</td>`+SUB.map(s=>`<td>${e[s[0]]?'<b style="color:#e8590c">5</b>':'–'}</td>`).join('')+'</tr>'}$('#dt').innerHTML=t+`</table><p style="margin-top:8px">⭐ Cəmi 5-lər: <b>${n}</b><br>${n>=15?'🏆 Əlaçı':n>=5?'🥇 Çalışqan':'🌱 Yeni başlayan'}</p>`}
+function ask(i){const[q,c,...w]=mk(i),o=[c,...w].sort(()=>Math.random()-.5);$('#dq').innerHTML=`<div class="bubble">${SUB[i][1]} ${SUB[i][0]}<br><span style="font-size:26px;font-weight:800">${q}</span></div><div class="grid" id="op"></div><div id="rs" style="font-size:20px"></div>`;
+o.forEach(v=>{const b=document.createElement('button');b.className='btn big sky';b.style.minHeight='64px';b.textContent=v;b.onclick=()=>{if(v==c){const db=ld();(db[dk()]=db[dk()]||{})[SUB[i][0]]=5;sv(db);$('#rs').textContent='⭐ Əhsən! Gündəlikdə 5 aldın!';conf();setTimeout(initDiary,1800)}else{b.disabled=true;$('#rs').textContent='Yenə cəhd et, bacararsan! 💪'}};$('#op').append(b)})}
+
+/* START */
+Promise.all(CFG.photos.map(u=>new Promise(r=>{const i=new Image();i.onload=()=>r(u);i.onerror=()=>r(0);i.src=u}))).then(a=>{PH=a.filter(Boolean);$('#tt').textContent=CFG.gen+' ad günü';document.title=CFG.gen+' ad günü 🎂';setSt()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
