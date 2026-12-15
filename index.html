@@ -86,18 +86,264 @@ $('#cm').textContent='Mikrofona üfür 💨';setSt();
 navigator.mediaDevices?.getUserMedia({audio:true}).then(s=>{const a=new AudioContext(),n=a.createAnalyser();n.fftSize=512;a.createMediaStreamSource(s).connect(n);const d=new Uint8Array(512);let h=0;const t=setInterval(()=>{n.getByteTimeDomainData(d);let m=0;for(const v of d)m=Math.max(m,Math.abs(v-128));h=m>55?h+1:Math.max(0,h-1);if(h>5)blow()},60);cleanup=()=>{clearInterval(t);s.getTracks().forEach(k=>k.stop());a.close()}}).catch(()=>{$('#cm').textContent='Mikrofon yoxdur, düyməyə bas 👇'})}
 function blow(){if(!lit)return;lit=0;document.querySelectorAll('.fl').forEach(e=>e.style.display='none');conf();const{age}=days();$('#cm').innerHTML=`🎉 ${CFG.name}, ad günün mübarək!<br>${age} yaşın tamam oldu. Arzuların çin olsun! 🦸`;cleanup();cleanup=()=>{}}
 
-/* GÜNDƏLİK */
-const SUB=[['Riyaziyyat','➕'],['İngilis dili','🔤'],['Azərbaycan dili','📖'],['Həyat bilgisi','🌳']];
-const BK=[0,[["'Cat' nə deməkdir?","Pişik","İt","Quş"],["'Dog' nə deməkdir?","İt","Pişik","Balıq"],["'Red' hansı rəngdir?","Qırmızı","Mavi","Yaşıl"],["'Apple' nə deməkdir?","Alma","Armud","Banan"],["One, two, ... ?","three","five","four"],["'Blue' hansı rəngdir?","Mavi","Sarı","Qara"],["'Book' nə deməkdir?","Kitab","Qələm","Çanta"],["'Sun' nə deməkdir?","Günəş","Ay","Ulduz"],["Salam necə deyilir?","Hello","Bye","Thanks"],["'Thank you' nə deməkdir?","Sağ ol","Salam","Bağışla"],["'Water' nə deməkdir?","Su","Süd","Çay"],["'Yellow' hansı rəngdir?","Sarı","Qırmızı","Yaşıl"]],
-[["'Alma' sözü hansı hərflə başlayır?","A","M","L"],["Hansı hərf saitdir?","O","K","T"],["'Ana' sözündə neçə hərf var?","3","2","4"],["Hansı söz heyvandır?","Aslan","Masa","Kitab"],["'Gün' sözünün əksi?","Gecə","Səhər","Axşam"],["'Böyük' sözünün əksi?","Kiçik","Uca","Uzun"],["Həftədə neçə gün var?","7","5","6"],["Hansı söz meyvədir?","Armud","Stul","Dəftər"],["'Kitab' sözündə neçə hecə var?","2","1","3"],["'Gecə' sözünün əksi?","Gündüz","Axşam","Qaranlıq"]],
-[["İlin neçə fəsli var?","4","3","5"],["Qar hansı fəsildə yağır?","Qış","Yay","Yaz"],["Hansı su heyvanıdır?","Balıq","Quş","Pişik"],["Gözlə nə edirik?","Görürük","Eşidirik","Dadırıq"],["Dişlərimizi gündə neçə dəfə fırçalayırıq?","2","0","5"],["Hansı bitkidir?","Gül","Daş","Stul"],["Svetoforun yaşıl işığında nə edirik?","Keçirik","Dayanırıq","Qaçırıq"],["Günəş nə vaxt çıxır?","Səhər","Gecə","Axşam"],["Qulaqla nə edirik?","Eşidirik","Görürük","Dadırıq"],["Hansı meyvədir?","Alma","Çörək","Kartof"]]];
-BK[1].push(["'Mom' nə deməkdir?",'Ana','Ata','Nənə'],["'Green' hansı rəngdir?",'Yaşıl','Qara','Çəhrayı'],["'Fish' nə deməkdir?",'Balıq','Quş','Siçan'],["'Two' neçədir?",'2','1','3']);BK[2].push(['Hansı söz bitkidir?','Ağac','Qələm','Çanta'],["'Şirin' sözünün əksi?",'Acı','Ağ','Yumşaq'],['Hansı hərf samitdir?','M','A','E'],["'Ağ' sözünün əksi?",'Qara','Sarı','Qırmızı']);BK[3].push(['Quşlar nə ilə uçur?','Qanadla','Quyruqla','Dimdiklə'],['Yağışdan sonra göydə nə görünür?','Göy qurşağı','Qar','Duman'],['Hansı fəsildə meyvələr yetişir?','Payız','Qış','Yaz'],['Bitkilər nəyə ehtiyac duyur?','Su','Şokolad','Oyuncaq']);
-const dk=(d=new Date())=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),ld=()=>{try{return JSON.parse(localStorage.fzDiary||'{}')}catch(e){return{}}},sv=o=>{try{localStorage.fzDiary=JSON.stringify(o)}catch(e){}};
-function mk(i){const dn=Math.floor(new Date().setHours(0,0,0,0)/864e5);if(i){const b=BK[i];return b[(dn+i*3)%b.length]}let s=dn*9301+49297;const r=n=>1+Math.floor((s=(s*9301+49297)%233280)/233280*n),a=r(12),b=r(8),t=r(3)-1;let q,c;if(t==0){q=`${a} + ${b} = ?`;c=a+b}else if(t==1){q=`${a+b} − ${b} = ?`;c=a}else{const m=r(5),k=r(3)+1;q=`${m} × ${k} = ?`;c=m*k}return[q,String(c),String(c+1),String(c+2),String(c+3)].slice(0,4)}
-function initDiary(){const db=ld(),td=db[dk()]||{};$('#dq').innerHTML='<div class="bubble">Bu gün hansı fənni həll edirik? 📚</div><div class="grid">'+SUB.map((s,i)=>`<button class="btn big ${['pink','sky','grn','pink'][i]}" ${td[s[0]]?'disabled':''} onclick="ask(${i})"><span>${s[1]}</span>${s[0]}<br>${td[s[0]]?'✅ 5':'❓ Sual'}</button>`).join('')+'</div>';
-let t='<table><tr><th></th>'+SUB.map(s=>`<th>${s[1]}</th>`).join('')+'</tr>',n=0;for(const k in db)for(const j in db[k])n++;for(let k=0;k<5;k++){const d=new Date(Date.now()-k*864e5),e=db[dk(d)]||{};t+=`<tr><td>${d.getDate()}.${d.getMonth()+1}</td>`+SUB.map(s=>`<td>${e[s[0]]?'<b style="color:#e8590c">5</b>':'–'}</td>`).join('')+'</tr>'}$('#dt').innerHTML=t+`</table><p style="margin-top:8px">⭐ Cəmi 5-lər: <b>${n}</b><br>${n>=15?'🏆 Əlaçı':n>=5?'🥇 Çalışqan':'🌱 Yeni başlayan'}</p>`}
-function ask(i){const[q,c,...w]=mk(i),o=[c,...w].sort(()=>Math.random()-.5);$('#dq').innerHTML=`<div class="bubble">${SUB[i][1]} ${SUB[i][0]}<br><span style="font-size:26px;font-weight:800">${q}</span></div><div class="grid" id="op"></div><div id="rs" style="font-size:20px"></div>`;
-o.forEach(v=>{const b=document.createElement('button');b.className='btn big sky';b.style.minHeight='64px';b.textContent=v;b.onclick=()=>{if(v==c){const db=ld();(db[dk()]=db[dk()]||{})[SUB[i][0]]=5;sv(db);$('#rs').textContent='⭐ Əhsən! Gündəlikdə 5 aldın!';conf();setTimeout(initDiary,1800)}else{b.disabled=true;$('#rs').textContent='Yenə cəhd et, bacararsan! 💪'}};$('#op').append(b)})}
+/* GÜNDƏLİK – 1-Cİ SİNİF */
+
+/* FƏNLƏR */
+const SUB = [
+  ['Riyaziyyat', '➕'],
+  ['İngilis dili', '🔤'],
+  ['Azərbaycan dili', '📖'],
+  ['Həyat bilgisi', '🌳']
+];
+
+/* HƏR FƏNN ÜZRƏ 20 SUAL: [SUAL, DÜZGÜN, SƏHV 1, SƏHV 2] */
+const BK = [
+  /* 0 – RİYAZİYYAT */
+  [
+    ['2 + 3 = ?', '5', '4', '6'],
+    ['7 - 3 = ?', '4', '5', '3'],
+    ['5 + 4 = ?', '9', '8', '10'],
+    ['10 - 6 = ?', '4', '3', '5'],
+    ['3 + 6 = ?', '9', '8', '7'],
+    ['8 - 5 = ?', '3', '2', '4'],
+    ['6 + 2 = ?', '8', '7', '9'],
+    ['9 - 4 = ?', '5', '4', '6'],
+    ['4 + 4 = ?', '8', '6', '9'],
+    ['10 - 2 = ?', '8', '7', '9'],
+    ['Hansı ədəd 5-dən böyükdür?', '7', '3', '4'],
+    ['Hansı ədəd ən kiçikdir?', '2', '8', '5'],
+    ['Bir əlin neçə barmağı var?', '5', '4', '6'],
+    ['12-dən sonra hansı ədəd gəlir?', '13', '11', '14'],
+    ['10-dan əvvəl hansı ədəd gəlir?', '9', '11', '8'],
+    ['2 + 2 + 2 = ?', '6', '5', '7'],
+    ['15 və 12 ədədlərindən hansı böyükdür?', '15', '12', '10'],
+    ['Bir həftədə neçə gün var?', '7', '6', '8'],
+    ['3 + 5 = ?', '8', '7', '9'],
+    ['10 - 7 = ?', '3', '2', '4']
+  ],
+
+  /* 1 – İNGİLİS DİLİ */
+  [
+    ["'Cat' nə deməkdir?", 'Pişik', 'İt', 'Quş'],
+    ["'Dog' nə deməkdir?", 'İt', 'Pişik', 'Balıq'],
+    ["'Red' hansı rəngdir?", 'Qırmızı', 'Mavi', 'Yaşıl'],
+    ["'Apple' nə deməkdir?", 'Alma', 'Armud', 'Banan'],
+    ["'One' neçədir?", '1', '2', '3'],
+    ["'Blue' hansı rəngdir?", 'Mavi', 'Sarı', 'Qara'],
+    ["'Book' nə deməkdir?", 'Kitab', 'Qələm', 'Çanta'],
+    ["'Sun' nə deməkdir?", 'Günəş', 'Ay', 'Ulduz'],
+    ['Salam ingiliscə necə deyilir?', 'Hello', 'Bye', 'Thanks'],
+    ["'Thank you' nə deməkdir?", 'Sağ ol', 'Salam', 'Bağışla'],
+    ["'Water' nə deməkdir?", 'Su', 'Süd', 'Çay'],
+    ["'Yellow' hansı rəngdir?", 'Sarı', 'Qırmızı', 'Yaşıl'],
+    ["'Mom' nə deməkdir?", 'Ana', 'Ata', 'Nənə'],
+    ["'Green' hansı rəngdir?", 'Yaşıl', 'Qara', 'Çəhrayı'],
+    ["'Fish' nə deməkdir?", 'Balıq', 'Quş', 'Siçan'],
+    ["'Two' neçədir?", '2', '1', '3'],
+    ["'Father' nə deməkdir?", 'Ata', 'Ana', 'Baba'],
+    ["'Black' hansı rəngdir?", 'Qara', 'Ağ', 'Mavi'],
+    ["'Three' neçədir?", '3', '4', '2'],
+    ["'Good morning' nə deməkdir?", 'Sabahınız xeyir', 'Gecəniz xeyrə', 'Sağ ol']
+  ],
+
+  /* 2 – AZƏRBAYCAN DİLİ */
+  [
+    ["'Alma' sözü hansı hərflə başlayır?", 'A', 'M', 'L'],
+    ['Hansı hərf saitdir?', 'O', 'K', 'T'],
+    ["'Ana' sözündə neçə hərf var?", '3', '2', '4'],
+    ['Hansı söz heyvandır?', 'Aslan', 'Masa', 'Kitab'],
+    ["'Gün' sözünün əksi hansıdır?", 'Gecə', 'Səhər', 'Axşam'],
+    ["'Böyük' sözünün əksi hansıdır?", 'Kiçik', 'Uca', 'Uzun'],
+    ['Həftədə neçə gün var?', '7', '5', '6'],
+    ['Hansı söz meyvədir?', 'Armud', 'Stul', 'Dəftər'],
+    ["'Kitab' sözündə neçə heca var?", '2', '1', '3'],
+    ["'Gecə' sözünün əksi hansıdır?", 'Gündüz', 'Axşam', 'Qaranlıq'],
+    ['Hansı söz bitkidir?', 'Ağac', 'Qələm', 'Çanta'],
+    ["'Şirin' sözünün əksi hansıdır?", 'Acı', 'Ağ', 'Yumşaq'],
+    ['Hansı hərf samitdir?', 'M', 'A', 'E'],
+    ["'Ağ' sözünün əksi hansıdır?", 'Qara', 'Sarı', 'Qırmızı'],
+    ['Azərbaycan əlifbasında ilk hərf hansıdır?', 'A', 'B', 'C'],
+    ['Hansı söz 2 hecadan ibarətdir?', 'Ana', 'Su', 'At'],
+    ['Cümlənin sonunda hansı işarə qoyula bilər?', '.', ',', ':'],
+    ['Hansı söz insan adıdır?', 'Aysel', 'Masa', 'Qapı'],
+    ["'Uzun' sözünün əksi hansıdır?", 'Qısa', 'Böyük', 'Geniş'],
+    ['Hansı söz sait hərflə başlayır?', 'Ev', 'Kitab', 'Masa']
+  ],
+
+  /* 3 – HƏYAT BİLGİSİ */
+  [
+    ['İlin neçə fəsli var?', '4', '3', '5'],
+    ['Qar hansı fəsildə yağır?', 'Qış', 'Yay', 'Yaz'],
+    ['Hansı su heyvanıdır?', 'Balıq', 'Quş', 'Pişik'],
+    ['Gözlə nə edirik?', 'Görürük', 'Eşidirik', 'Dadına baxırıq'],
+    ['Dişlərimizi gündə neçə dəfə fırçalamaq tövsiyə olunur?', '2', '0', '5'],
+    ['Hansı bitkidir?', 'Gül', 'Daş', 'Stul'],
+    ['Svetoforun yaşıl işığında nə edirik?', 'Keçirik', 'Dayanırıq', 'Qaçırıq'],
+    ['Günəş nə vaxt çıxır?', 'Səhər', 'Gecə', 'Axşam'],
+    ['Qulaqla nə edirik?', 'Eşidirik', 'Görürük', 'Dadına baxırıq'],
+    ['Hansı meyvədir?', 'Alma', 'Çörək', 'Kartof'],
+    ['Quşlar nə ilə uçur?', 'Qanadla', 'Quyruqla', 'Dimdiklə'],
+    ['Yağışdan sonra göydə nə görünə bilər?', 'Göy qurşağı', 'Qar', 'Duman'],
+    ['Hansı fəsildə meyvələr yetişir?', 'Payız', 'Qış', 'Yaz'],
+    ['Bitkilər nəyə ehtiyac duyur?', 'Su', 'Şokolad', 'Oyuncaq'],
+    ['İnsan nəfəs almaq üçün hansı orqandan istifadə edir?', 'Ağciyər', 'Mədə', 'Qulaq'],
+    ['Hansı heyvan ev heyvanıdır?', 'Pişik', 'Canavar', 'Tülkü'],
+    ['Gecə göydə nə görürük?', 'Ay və ulduzlar', 'Günəş', 'Göy qurşağı'],
+    ['Yeməkdən əvvəl nə etməliyik?', 'Əllərimizi yumalıyıq', 'Qaçmalıyıq', 'Yatmalıyıq'],
+    ['Hansı nəqliyyat vasitəsidir?', 'Avtobus', 'Stol', 'Ağac'],
+    ['Qışda havalar necə olur?', 'Soyuq', 'İsti', 'İlıq']
+  ]
+];
+
+/* TARİX VƏ YADDAŞ */
+const dk = (d = new Date()) =>
+  d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+
+const ld = () => {
+  try {
+    return JSON.parse(localStorage.fzDiary || '{}');
+  } catch (e) {
+    return {};
+  }
+};
+
+const sv = o => {
+  try {
+    localStorage.fzDiary = JSON.stringify(o);
+  } catch (e) {}
+};
+
+/* HƏR GÜN HƏR FƏNN ÜZRƏ NÖVBƏTİ SUAL */
+function mk(i) {
+  const dn = Math.floor(new Date().setHours(0, 0, 0, 0) / 864e5);
+  const b = BK[i];
+  return b[(dn + i * 3) % b.length];
+}
+
+/* GÜNDƏLİK EKRANI VƏ STATİSTİKA */
+function initDiary() {
+  const db = ld();
+  const td = db[dk()] || {};
+
+  $('#dq').innerHTML =
+    '<div class="bubble">Bu gün hansı fənni həll edirik? 📚</div>' +
+    '<div class="grid">' +
+    SUB.map((s, i) =>
+      `<button class="btn big ${['pink', 'sky', 'grn', 'pink'][i]}"
+        ${td[s[0]] ? 'disabled' : ''}
+        onclick="ask(${i})">
+        <span>${s[1]}</span>${s[0]}<br>
+        ${td[s[0]] ? '✅ ' + td[s[0]] : '❓ Sual'}
+      </button>`
+    ).join('') +
+    '</div>';
+
+  let t = '<table><tr><th>Tarix</th>' +
+    SUB.map(s => `<th>${s[1]}</th>`).join('') +
+    '</tr>';
+
+  let count3 = 0, count4 = 0, count5 = 0, completed = 0;
+
+  for (const date in db) {
+    for (const subject in db[date]) {
+      const grade = Number(db[date][subject]);
+      completed++;
+      if (grade === 5) count5++;
+      else if (grade === 4) count4++;
+      else if (grade === 3) count3++;
+    }
+  }
+
+  for (let k = 0; k < 5; k++) {
+    const d = new Date(Date.now() - k * 864e5);
+    const e = db[dk(d)] || {};
+
+    t += `<tr><td>${d.getDate()}.${d.getMonth() + 1}</td>` +
+      SUB.map(s => {
+        const grade = e[s[0]];
+        return `<td>${grade ? `<b style="color:${grade === 5 ? '#16803c' : grade === 4 ? '#2563eb' : '#e8590c'}">${grade}</b>` : '–'}</td>`;
+      }).join('') +
+      '</tr>';
+  }
+
+  $('#dt').innerHTML = t +
+    `</table>
+    <p style="margin-top:8px">
+      ⭐ 5-lər: <b>${count5}</b> &nbsp;
+      🌟 4-lər: <b>${count4}</b> &nbsp;
+      📘 3-lər: <b>${count3}</b><br>
+      📝 Tamamlanmış suallar: <b>${completed}</b><br>
+      ${count5 >= 15 ? '🏆 Əlaçı' : count5 >= 5 ? '🥇 Çalışqan' : '🌱 Yeni başlayan'}
+    </p>`;
+}
+
+/* SUAL VƏ İKİ CƏHDLİ QİYMƏTLƏNDİRMƏ */
+function ask(i) {
+  const [q, correct, ...wrong] = mk(i);
+  const options = [correct, ...wrong].sort(() => Math.random() - 0.5);
+
+  let attempts = 0;
+  let finished = false;
+
+  $('#dq').innerHTML =
+    `<div class="bubble">
+      ${SUB[i][1]} ${SUB[i][0]}<br>
+      <span style="font-size:26px;font-weight:800">${q}</span><br>
+      <small>2 cavab şansın var!</small>
+    </div>
+    <div class="grid" id="op"></div>
+    <div id="rs" style="font-size:20px"></div>`;
+
+  function finish(grade, message) {
+    if (finished) return;
+    finished = true;
+
+    const db = ld();
+    (db[dk()] = db[dk()] || {})[SUB[i][0]] = grade;
+    sv(db);
+
+    document.querySelectorAll('#op button').forEach(button => {
+      button.disabled = true;
+    });
+
+    $('#rs').textContent = message;
+
+    if (grade === 5) conf();
+
+    setTimeout(initDiary, 1800);
+  }
+
+  options.forEach(value => {
+    const button = document.createElement('button');
+    button.className = 'btn big sky';
+    button.style.minHeight = '64px';
+    button.textContent = value;
+
+    button.onclick = () => {
+      if (finished || button.disabled) return;
+
+      if (value === correct) {
+        if (attempts === 0) {
+          finish(5, '⭐ Əhsən! Birinci cəhddə düzgün cavab! 5 aldın!');
+        } else {
+          finish(4, '🌟 Afərin! İkinci cəhddə düzgün cavab! 4 aldın!');
+        }
+      } else {
+        attempts++;
+        button.disabled = true;
+
+        if (attempts === 1) {
+          $('#rs').textContent =
+            '❌ Cavab düzgün deyil. Bir şansın da qaldı, yenidən yoxla!';
+        } else {
+          finish(3, '📘 Hər iki cəhd səhv oldu. Bu dəfə 3 aldın!');
+        }
+      }
+    };
+
+    $('#op').append(button);
+  });
+}
 
 /* START */
 Promise.all(CFG.photos.map(u=>new Promise(r=>{const i=new Image();i.onload=()=>r(u);i.onerror=()=>r(0);i.src=u}))).then(a=>{PH=a.filter(Boolean);$('#tt').textContent=CFG.gen+' ad günü';document.title=CFG.gen+' ad günü 🎂';setSt()});
